@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haushaltsbuch – Einnahmen und Ausgaben</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-inhalt">
+      <div class="marke">
+        <svg class="marke-zeichen" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7"></rect>
+          <path d="M8 20h4v4H8v-4zm6-6h4v10h-4V14zm6-6h4v16h-4V8z" fill="#fff"></path>
+        </svg>
+        <div>
+          <span class="marke-titel">Haushaltsbuch</span>
+          <span class="marke-untertitel">Einnahmen &amp; Ausgaben</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Überblick: Einnahmen, Ausgaben, Saldo -->
+    <section class="kennzahlen">
+      <div class="kennzahl kennzahl-einnahme">
+        <span class="kennzahl-titel">Einnahmen</span>
+        <span class="kennzahl-wert wert-einnahme" id="summeEinnahmen">0,00 €</span>
+      </div>
+      <div class="kennzahl kennzahl-ausgabe">
+        <span class="kennzahl-titel">Ausgaben</span>
+        <span class="kennzahl-wert wert-ausgabe" id="summeAusgaben">0,00 €</span>
+      </div>
+      <div class="kennzahl kennzahl-saldo">
+        <span class="kennzahl-titel">Saldo</span>
+        <span class="kennzahl-wert" id="saldo">0,00 €</span>
+      </div>
+    </section>
+
+    <div class="raster">
+      <!-- Formular zum Erfassen -->
+      <section class="karte karte-formular">
+        <h2>Neuer Eintrag</h2>
+        <form id="eintragsformular" novalidate>
+          <div class="feld">
+            <label for="beschreibung">Beschreibung</label>
+            <input type="text" id="beschreibung" placeholder="z.B. Einkauf, Gehalt">
+            <p class="fehler" id="fehlerBeschreibung"></p>
+          </div>
+
+          <div class="feld">
+            <label for="betrag">Betrag in Euro</label>
+            <input type="text" id="betrag" inputmode="decimal" placeholder="z.B. 24,90">
+            <p class="fehler" id="fehlerBetrag"></p>
+          </div>
+
+          <div class="feld">
+            <label for="typ">Art</label>
+            <select id="typ">
+              <option value="ausgabe">Ausgabe</option>
+              <option value="einnahme">Einnahme</option>
+            </select>
+          </div>
+
+          <div class="feld">
+            <label for="kategorie">Kategorie</label>
+            <select id="kategorie">
+              <option>Lebensmittel</option>
+              <option>Wohnen</option>
+              <option>Mobilität</option>
+              <option>Freizeit</option>
+              <option>Gehalt</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+
+          <button type="submit" class="knopf knopf-primaer">Hinzufügen</button>
+        </form>
+
+        <!-- Auswertung: Ausgaben nach Kategorie -->
+        <div class="auswertung">
+          <h3>Ausgaben nach Kategorie</h3>
+          <div id="diagramm" class="diagramm">
+            <p class="leer-hinweis">Noch keine Ausgaben erfasst.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Liste aller Einträge -->
+      <section class="karte karte-liste">
+        <div class="listen-kopf">
+          <h2>Einträge</h2>
+          <button type="button" class="knopf knopf-neutral knopf-klein" id="allesLoeschen">
+            Alle löschen
+          </button>
+        </div>
+        <table class="tabelle">
+          <thead>
+            <tr>
+              <th>Beschreibung</th>
+              <th>Kategorie</th>
+              <th class="rechts">Betrag</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="eintragsliste"></tbody>
+        </table>
+        <p class="leer-hinweis" id="listeLeer">Noch keine Einträge vorhanden.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <div class="fuss-inhalt">
+      <span>Haushaltsbuch – Übungsprojekt</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

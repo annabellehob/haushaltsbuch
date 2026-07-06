@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Haushaltsbuch – Gestaltung
+   Aufbau: Farben & Grundeinstellungen, Kopf, Raster, Kennzahlen, Karten,
+   Formular, Auswertung, Tabelle, Fuss, kleinere Bildschirme, Dark-Mode
+   ========================================================================== */
+
+/* ---- Farben & Grundeinstellungen ---- */
+:root {
+  --primaer: #1b4a8a;
+  --primaer-dunkel: #143a6e;
+  --text: #1f2430;
+  --text-leise: #5b6270;
+  --hintergrund: #eef1f5;
+  --flaeche: #ffffff;
+  --rand: #dde2e9;
+  --einnahme: #1c7c34;
+  --ausgabe: #c0392b;
+  --schatten: 0 1px 2px rgba(20, 33, 61, 0.06), 0 4px 12px rgba(20, 33, 61, 0.05);
+  --schatten-hover: 0 2px 4px rgba(20, 33, 61, 0.08), 0 8px 24px rgba(20, 33, 61, 0.09);
+  --radius: 12px;
+  /* gemeinsame Lücke, damit beide Reihen exakt gleich ausgerichtet sind */
+  --luecke: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--hintergrund);
+  line-height: 1.55;
+}
+
+/* ---- Kopfbereich ---- */
+.kopf {
+  background: linear-gradient(135deg, #1b4a8a 0%, #143a6e 100%);
+  color: #ffffff;
+}
+
+.kopf-inhalt {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+.marke {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marke-zeichen {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.marke-zeichen rect {
+  fill: rgba(255, 255, 255, 0.15);
+}
+
+.marke-titel {
+  display: block;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.marke-untertitel {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---- Inhaltsbereich ---- */
+.inhalt {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---- Gemeinsames 3-Spalten-Raster ----
+   Beide Reihen nutzen dieselben Spalten und dieselbe Lücke.
+   Dadurch beginnt die Karte "Einträge" exakt unter "Ausgaben". */
+.kennzahlen,
+.raster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--luecke);
+}
+
+.kennzahlen {
+  margin-bottom: var(--luecke);
+}
+
+.raster {
+  align-items: start;
+}
+
+.karte-formular {
+  grid-column: span 1;
+}
+
+.karte-liste {
+  grid-column: span 2;
+}
+
+/* ---- Kennzahlen ---- */
+.kennzahl {
+  position: relative;
+  background-color: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 18px 22px 18px 24px;
+  overflow: hidden;
+}
+
+/* farbiger Akzentstreifen links */
+.kennzahl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.kennzahl-einnahme::before { background-color: var(--einnahme); }
+.kennzahl-ausgabe::before { background-color: var(--ausgabe); }
+.kennzahl-saldo::before { background-color: var(--primaer); }
+
+.kennzahl-titel {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-leise);
+  margin-bottom: 8px;
+}
+
+.kennzahl-wert {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wert-einnahme { color: var(--einnahme); }
+.wert-ausgabe { color: var(--ausgabe); }
+
+/* ---- Karten ---- */
+.karte {
+  background-color: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 26px;
+  transition: box-shadow 0.2s;
+}
+
+.karte:hover {
+  box-shadow: var(--schatten-hover);
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 20px 0;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0 0 14px 0;
+}
+
+/* ---- Formular ---- */
+.feld {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primaer);
+  box-shadow: 0 0 0 3px rgba(27, 74, 138, 0.15);
+}
+
+input.ungueltig {
+  border-color: var(--ausgabe);
+}
+
+.fehler {
+  font-size: 0.82rem;
+  color: var(--ausgabe);
+  margin: 6px 0 0 0;
+  display: none;
+}
+
+.fehler.sichtbar {
+  display: block;
+}
+
+/* ---- Knöpfe ---- */
+.knopf {
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, transform 0.05s;
+}
+
+.knopf:active {
+  transform: translateY(1px);
+}
+
+.knopf-primaer {
+  background-color: var(--primaer);
+  color: #fff;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.knopf-primaer:hover {
+  background-color: var(--primaer-dunkel);
+}
+
+.knopf-neutral {
+  background-color: transparent;
+  color: var(--text-leise);
+  border-color: var(--rand);
+}
+
+.knopf-neutral:hover {
+  background-color: var(--hintergrund);
+  color: var(--text);
+}
+
+.knopf-klein {
+  padding: 7px 13px;
+  font-size: 0.85rem;
+}
+
+/* ---- Auswertung (Balken nach Kategorie) ---- */
+.auswertung {
+  margin-top: 26px;
+  border-top: 1px solid var(--rand);
+  padding-top: 22px;
+}
+
+.diagramm-zeile {
+  margin-bottom: 14px;
+}
+
+.diagramm-beschriftung {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.diagramm-betrag {
+  color: var(--text-leise);
+  font-variant-numeric: tabular-nums;
+}
+
+.balken-hintergrund {
+  background-color: var(--hintergrund);
+  border-radius: 6px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.balken {
+  background: linear-gradient(90deg, #2a67b8, #1b4a8a);
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+/* ---- Tabelle ---- */
+.listen-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.listen-kopf h2 {
+  margin: 0;
+}
+
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabelle th {
+  text-align: left;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-leise);
+  border-bottom: 2px solid var(--rand);
+  padding: 0 12px 10px 12px;
+}
+
+.tabelle td {
+  padding: 12px;
+  border-bottom: 1px solid var(--rand);
+}
+
+.tabelle tbody tr {
+  transition: background-color 0.12s;
+}
+
+.tabelle tbody tr:hover {
+  background-color: var(--hintergrund);
+}
+
+.rechts {
+  text-align: right;
+}
+
+.betrag-einnahme {
+  color: var(--einnahme);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.betrag-ausgabe {
+  color: var(--ausgabe);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.loeschen {
+  background: none;
+  border: none;
+  color: var(--text-leise);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.loeschen:hover {
+  background-color: rgba(192, 57, 43, 0.1);
+  color: var(--ausgabe);
+}
+
+.leer-hinweis {
+  color: var(--text-leise);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 24px 0;
+  margin: 0;
+}
+
+/* ---- Fuß ---- */
+.fuss {
+  background-color: var(--flaeche);
+  border-top: 1px solid var(--rand);
+  margin-top: 48px;
+}
+
+.fuss-inhalt {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  font-size: 0.88rem;
+  color: var(--text-leise);
+}
+
+/* ---- Kleinere Bildschirme ---- */
+@media (max-width: 820px) {
+  .raster {
+    grid-template-columns: 1fr;
+  }
+  .karte-formular,
+  .karte-liste {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .kennzahlen {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Dark-Mode ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e9ef;
+    --text-leise: #9aa3b2;
+    --hintergrund: #10131a;
+    --flaeche: #1a1e27;
+    --rand: #2b313d;
+    --einnahme: #3fbf66;
+    --ausgabe: #e5645a;
+    --schatten: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+    --schatten-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  input,
+  select {
+    background-color: #10131a;
+    color: var(--text);
+  }
+  .balken {
+    background: linear-gradient(90deg, #3f7fd6, #2a67b8);
+  }
+  .tabelle tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+}
